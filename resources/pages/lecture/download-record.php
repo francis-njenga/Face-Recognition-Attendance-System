@@ -10,8 +10,8 @@ $studentRows = fetchStudentRecordsFromDatabase($courseCode, $unitCode);
 
 $coursename = "";
 if (!empty($courseCode)) {
-    $coursename_query = "SELECT name FROM tblcourse WHERE courseCode = '$courseCode'";
-    $result = fetch($coursename_query);
+    $coursename_query = "SELECT name FROM tblcourse WHERE courseCode = :courseCode";
+    $result = fetch($coursename_query, [':courseCode' => $courseCode]);
 
 
     if ($result) {
@@ -22,8 +22,8 @@ if (!empty($courseCode)) {
 }
 $unitname = "";
 if (!empty($unitCode)) {
-    $unitname_query = "SELECT name FROM tblunit WHERE unitCode = '$unitCode'";
-    $result = fetch($unitname_query);
+    $unitname_query = "SELECT name FROM tblunit WHERE unitCode = :unitCode";
+    $result = fetch($unitname_query, [':unitCode' => $unitCode]);
     if ($result) {
         foreach ($result as $row)
             $unitname = $row['name'];
