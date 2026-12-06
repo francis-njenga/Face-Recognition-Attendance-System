@@ -108,10 +108,11 @@ function total_rows($tablename)
     echo $total_rows;
 }
 
-function fetch($sql)
+function fetch($sql, $params = [])
 {
     global $pdo;
-    $stmt = $pdo->query($sql);
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
     $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
     return $result;
 }
@@ -121,8 +122,8 @@ function fetchStudentRecordsFromDatabase($courseCode, $unitCode)
 {
     $studentRows = array();
 
-    $query = "SELECT * FROM tblattendance WHERE course = '$courseCode' AND unit = '$unitCode'";
-    $result = fetch($query);
+    $query = "SELECT * FROM tblattendance WHERE course = :courseCode AND unit = :unitCode";
+    $result = fetch($query, [':courseCode' => $courseCode, ':unitCode' => $unitCode]);
 
     if ($result) {
         foreach ($result as $row) {
